@@ -5,6 +5,11 @@
       "source": "/catalog",
       "destination": "/support/?type=catalog#quote",
       "statusCode": 301
+    },
+    {
+      "source": "/catalog/",
+      "destination": "/support/?type=catalog#quote",
+      "statusCode": 301
     }
   ]
 }
