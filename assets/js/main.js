@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sample && quote) return "sample_and_quote";
         if (sample) return "sample";
         if (quote) return "quote";
-        if (/catalog/i.test(label) || (destination && destination.searchParams.get("type") === "catalog")) return "catalog";
+        if (/catalog/i.test(label) || (destination && (destination.searchParams.get("type") === "catalog" || (destination.hash.startsWith("#quote?") && new URLSearchParams(destination.hash.slice(7)).get("type") === "catalog")))) return "catalog";
         if (/project|private label|retail program|e-commerce sku|develop a|talk to|product discussion/i.test(label)) return "project";
         if (/contact (?:owen|hsone|our)|discuss/i.test(label)) return "contact";
         return "unknown";
