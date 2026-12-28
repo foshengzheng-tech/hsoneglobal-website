@@ -18,7 +18,7 @@
 </div></section><section id="quote" class="section" style="padding-top:40px;">
     <div class="section-title">
         <h2>Instant Quote Form</h2>
-        <p>Get a professional quote for your bulk order or OEM/ODM project within 24 hours.</p>
+        <p>Tell us your target models and requirements for a bulk order or OEM/ODM project. Starting a new business? Enter your planned brand or “New business” as the company name. If your quantity is not decided, leave it blank and select “To be discussed” for customization.</p>
     </div>
     <form id="quote-form" class="form" action="https://formsubmit.co/owen@hisonelink.com" method="POST" enctype="multipart/form-data">
         <input type="hidden" name="_captcha" value="false">
@@ -26,7 +26,7 @@
         <input type="hidden" name="_next" value="https://www.hsoneglobal.com/support/thanks.html">
 
         <input name="Name" placeholder="Full Name" required>
-        <input name="Company" placeholder="Company Name" required>
+        <input name="Company" placeholder="Company / Planned Brand" required>
         <input name="Email" type="email" placeholder="Email Address" required>
         <input name="Country" placeholder="Country/Region" required>
         <input name="Phone" placeholder="Phone Number / WhatsApp">
@@ -41,7 +41,7 @@
             <option value="Others">Others</option>
         </select>
         
-        <input name="Estimated Quantity" placeholder="Estimated Quantity (pcs)" type="number">
+        <input name="Estimated Quantity" placeholder="Estimated Quantity (pcs, optional)" type="number">
         
         <select name="Customization Needed" required style="padding:14px; border:1px solid #d7dce0; border-radius:4px;">
             <option value="" disabled selected>Customization Needed?</option>
@@ -73,11 +73,15 @@
     const hashQuery = window.location.hash.startsWith('#quote?') ? new URLSearchParams(protectProductAmpersands(window.location.hash.slice(7))) : new URLSearchParams();
     const product = urlParams.get('product') || hashQuery.get('product');
     const type = urlParams.get('type') || hashQuery.get('type');
+    const category = urlParams.get('category') || hashQuery.get('category');
     if (window.location.hash.startsWith('#quote?')) document.getElementById('quote')?.scrollIntoView();
     
     const messageField = document.querySelector('textarea[name="Message"]');
     const categoryField = document.querySelector('select[name="Product Category"]');
     const titleH2 = document.querySelector('#quote h2');
+    if (categoryField && !categoryField.value && category && Array.from(categoryField.options).some(option => option.value === category)) {
+      categoryField.value = category;
+    }
     
     if (product) {
       if (messageField) {
